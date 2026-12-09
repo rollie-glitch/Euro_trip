@@ -3,6 +3,8 @@
 (function(){
 const K='#140c24';
 const SPRITES={
+ peacekeeper:{pal:{k:K,h:'#4da3ff',w:'#e6f2ff',s:'#d9a27a',e:'#1a1033',m:'#8a5a4a',u:'#6b6f4a',a:'#4da3ff',l:'#3a2a20',p:'#5a5e3e',t:'#1a1020'},rows:[
+  '...kkkkk','..khhhhh','.khhhhhw','.khhhhhh','.kkkkkkk','..ksssss','..ksesss','..ksssss','...kssmm','..kkuuuu','.kuuuuuu','kauuuuuu','kuuuulll','ksukuuuu','ks.kppkp','...kttk.']},
  guillotine:{pal:{k:K,w:'#8a5a3c',d:'#5a3a24',b:'#c9ccd6',l:'#ffffff',e:'#ff4d6d'},rows:[
   '.kkkkkkk','.kwwwwww','.kwk....','.kwk.kkk','.kwk.kbb','.kwk.kbl','.kwk.kbb','.kwk.kkk','.kwk....','.kwk.k.k','.kwk.kee','.kwkkkkk','.kwwwwww','kkddkkkk','kdddddddd'.slice(0,8),'kkkkkkkk']},
  tank:{pal:{k:K,g:'#5a6b3a',d:'#3a4a24',l:'#8a9b5a',t:'#2a2a2a',w:'#8f9bb3',e:'#ff4d6d'},rows:[

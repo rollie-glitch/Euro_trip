@@ -1,5 +1,5 @@
 /* Unit 9: Cold War and Contemporary Europe, c. 1914 to the present (AP European History CED topics 9.1 to 9.15)
-   The postwar atrocities deck is marked quiet: Practice and Class Challenge only, never a Battle Mode or Duel attack. */
+   The atrocities deck is marked memorial: in Battle Mode it is asked only by the Chapter 9 peacekeeper, a non-combat encounter; it appears normally in every other mode. */
 CIV.unit({n:9,title:'Iron Curtain',neon:'#ff8fb1',ap:'AP Unit 9 · Cold War and Contemporary Europe · c. 1914–present',
  lede:'A continent divided by a wall, then stitched back together. Sort East from West, put the fall of communism in order, untangle decolonization and the European Union, and crack the case files on the Marshall Plan, the Prague Spring, 1989, and Brexit.',
  hint:'Ask how Europe rebuilt and redefined itself: superpower rivalry and a divided continent, the end of empires, welfare states, European integration, the collapse of communism, and new debates over migration, identity, technology, and women\'s roles.',
@@ -75,7 +75,7 @@ CIV.unit({n:9,title:'Iron Curtain',neon:'#ff8fb1',ap:'AP Unit 9 · Cold War and 
   {q:'Which writer described individuals trapped in absurd, faceless bureaucracies?',c:'Franz Kafka',w:['Charles Dickens','Voltaire','John Locke'],x:'Modern writers like Kafka, Joyce, Woolf, and Sartre challenged traditional conventions.'},
   {q:'Which Christian leaders resisted totalitarian regimes?',c:'Dietrich Bonhoeffer, Martin Niemöller, and Pope John Paul II',w:['Martin Luther and John Calvin','Ignatius of Loyola and Teresa of Ávila','Johann Tetzel and Pope Leo X'],x:'Churches responded to fascism and communism in mixed ways, and some leaders resisted.'},
   {q:'Who became Britain\'s first woman prime minister, in 1979?',c:'Margaret Thatcher',w:['Mary Robinson','Édith Cresson','Simone de Beauvoir'],x:'Women increasingly attained high office. Édith Cresson became France\'s first woman prime minister in 1991.'}]},
- {name:'Atrocities after 1945',mc:true,quiet:true,intro:'Nationalism and ethnic hatred led to war crimes and genocide in the former Yugoslavia. These questions appear in Practice and Class Challenge only.',
+ {name:'Atrocities after 1945',mc:true,memorial:true,intro:'Nationalism and ethnic hatred led to war crimes and genocide in the former Yugoslavia.',
   hint:'As Yugoslavia broke apart in the 1990s, nationalist leaders used "ethnic cleansing" in Bosnia and later in Kosovo.',
   cards:[
   {q:'What does "ethnic cleansing" mean?',c:'Forcibly removing or killing an ethnic group to take control of territory',w:['Cleaning up after a war','A public health campaign','Moving factories to new regions'],x:'The term became widely known during the wars in the former Yugoslavia.'},

@@ -29,7 +29,7 @@ Scores and saves stay on each player's device. Nothing is sent anywhere.
 
 ## Sensitive topics
 
-Decks and case files marked `quiet:true` (the Holocaust in Unit 8, and atrocities in the former Yugoslavia in Unit 9) appear in Practice and Class Challenge only. They are never used as attacks in Battle Mode or the Duel Arena. To treat another deck the same way, add `quiet:true` to it.
+Decks marked `memorial:true` (the Holocaust in Unit 8, and genocide in the former Yugoslavia in Unit 9) appear in every mode. In Battle Mode they are asked only in a non-combat encounter with a blue-helmeted peacekeeper (`memorial:1` in `chapters.js`): no dice, no damage, and no "defeat." Correct answers add timeline stability. No enemy ever asks these questions. To treat another deck the same way, add `memorial:true` to it and give that chapter a peacekeeper encounter.
 
 ## Editing questions
 

@@ -1,5 +1,5 @@
 /* Unit 8: 20th-Century Global Conflicts, c. 1914 to the present (AP European History CED topics 8.1 to 8.11)
-   The Holocaust deck is marked quiet: it appears in Practice and Class Challenge but never as a Battle Mode or Duel attack. */
+   The Holocaust deck is marked memorial: in Battle Mode it is asked only by the Chapter 8 peacekeeper, a non-combat encounter; it appears normally in every other mode. */
 CIV.unit({n:8,title:'Trench Lines',neon:'#4da3ff',ap:'AP Unit 8 · 20th-Century Global Conflicts · c. 1914–present',
  lede:'Two world wars, a revolution, and a depression in thirty years. Sort the causes of the Great War, match the dictators to their regimes, tell the two wars apart, and crack the case files on the July Crisis, the Somme, 1917, Versailles, and Munich.',
  hint:'Follow the chain: nationalism, alliances, and militarism → total war → revolution in Russia and a punishing peace → economic collapse → fascism and totalitarianism → appeasement → World War II and the Holocaust.',
@@ -68,7 +68,7 @@ CIV.unit({n:8,title:'Trench Lines',neon:'#4da3ff',ap:'AP Unit 8 · 20th-Century 
   {q:'Why did Britain and France follow a policy of appeasement?',c:'Fear of another war, and hope that Hitler\'s demands were limited',w:['They supported fascism','They had larger armies than Germany and wanted to save them','The League of Nations ordered it'],x:'Memories of World War I, American isolationism, and distrust of the USSR shaped appeasement.'},
   {q:'What was Operation Barbarossa (1941)?',c:'Germany\'s invasion of the Soviet Union',w:['The Allied landing in Normandy','Japan\'s attack on Pearl Harbor','The bombing of London'],x:'The Soviet war effort ultimately broke the German army.'},
   {q:'Which factors were decisive in the Allied victory?',c:'Allied industrial power, Soviet military commitment, and leaders like Churchill',w:['Germany running out of soldiers in 1940','Italy joining the Allies at the start','The League of Nations\' army'],x:'Industry, science, resistance movements, and the Red Army defeated the Axis.'}]},
- {name:'The Holocaust',mc:true,quiet:true,intro:'Nazi Germany and its collaborators murdered about six million European Jews. These questions appear in Practice and Class Challenge only.',
+ {name:'The Holocaust',mc:true,memorial:true,intro:'Nazi Germany and its collaborators murdered about six million European Jews.',
   hint:'Persecution moved step by step: laws stripping rights (Nuremberg Laws), violence (Kristallnacht), ghettos and mass shootings, and finally the death camps coordinated at Wannsee.',
   cards:[
   {q:'What did the Nuremberg Laws of 1935 do?',c:'Stripped German Jews of citizenship and banned marriage between Jews and other Germans',w:['Created death camps','Ended World War I','Gave Jews equal rights'],x:'The laws defined Jews by ancestry and made them second-class subjects.'},

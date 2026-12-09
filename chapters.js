@@ -2,7 +2,7 @@
    Questions for every chapter come from that unit's round builder (civ.js). Used by Battle Mode on every machine and by the quest page.
    CHAPTER_PLAN lists all nine chapters so the quest map can show the ones still being built. */
 (function(){
-const e=(sp,name,bg,ab,taunt,lore,fall,o={})=>({sp,name,bg,ab,taunt,lore,fall,hp:o.boss?8:4,ac:o.ac||(o.boss?12:10),dmg:o.boss?2:1,boss:!!o.boss,rc:o.rc});
+const e=(sp,name,bg,ab,taunt,lore,fall,o={})=>({sp,name,bg,ab,taunt,lore,fall,hp:o.boss?8:4,ac:o.ac||(o.boss?12:10),dmg:o.boss?2:1,boss:!!o.boss,rc:o.rc,memorial:!!o.memorial});
 const CHAPTER_PLAN=[
  {n:1,title:'The Shattered Renaissance',unit:'Unit 1: Renaissance and Exploration',era:'c. 1450–1648'},
  {n:2,title:'The Cracked Church',unit:'Unit 2: Age of Reformation',era:'c. 1450–1648'},
@@ -139,7 +139,7 @@ const CHAPTERS=[
    e('golem','The Vengeful Treaty','versailles','guards','ACCEPT THE GUILT. PAY. AND KEEP PAYING.','The punishing peace of 1919, twisted by the Unmaker into a golem of resentment.','The golem cracks. The Versailles settlement satisfied few, and its bitterness lingered.',{boss:1,rc:{m:'#c9a227',d:'#8a6a1a',e:'#c4203f'}}),
    e('imp','Hyperinflation Imp','ruins','toll','A wheelbarrow of marks for a loaf of bread! Hee hee!','The runaway inflation that wrecked German savings in 1923.','The imp burns out. A new currency ends the crisis, but the Depression is coming.',{ac:11,rc:{r:'#5a8a3a',w:'#ffd23f'}}),
    e('snail','Appeasement Snail','council','regen','Just give him the Sudetenland. Surely that will be his last demand.','A slow, hopeful policy of giving in to aggression to avoid war.','The snail retreats into its shell. Munich bought time, not peace.',{ac:12,rc:{s:'#8a8aa0',d:'#5a5a6e'}}),
-   e('drone','Blitzkrieg Drone','ruins','lockon','Fast. Faster. Lightning war.','Coordinated tanks and planes that overran Poland and France.','The drone is shot down. The Soviet Union and the Allies will turn the tide.',{ac:12,rc:{m:'#5a5a5a',p:'#ff4d6d'}}),
+   e('peacekeeper','The Peacekeeper','ruins','surge','Before you go on, I need to know that you understand what happened here.','A blue-helmeted peacekeeper who, like you, moves through time. She guards the memory of the Holocaust and asks only that you know the history.','The peacekeeper nods. "Remembering is part of keeping the peace."',{memorial:1}),
    e('king','The Dictator','court','surge','One leader. One party. One truth. Obey.','A totalitarian strongman, stitched together by the Unmaker from the dictators of the 1930s.','The dictator\'s regime collapses. Total war ends in Allied victory in 1945.',{ac:12,rc:{r:'#3a3a3a',c:'#1a1a1a',g:'#8a8a8a'}}),
    e('paradox','The Unmaker: Total War Form','rift','corner','Every factory, every citizen, every life: fuel for the fire.','The Unmaker at its most monstrous, swollen on total war.','The Unmaker is driven out of the ruins of 1945 and flees toward a divided world.',{boss:1,ac:14,rc:{c:'#c4203f',y:'#1a1a1a',g:'#5a5a5a'}})]},
  {n:9,title:'Walls and Bridges',unit:'Unit 9: Cold War and Contemporary Europe',banner:'berlin',
@@ -156,12 +156,12 @@ const CHAPTERS=[
    e('snail','Stagnation Snail','office','regen','Five-year plan after five-year plan. Nothing moves. Nothing changes.','The slow decay of the Soviet command economy.','The snail is left behind. Perestroika fails to save the Soviet system, which collapses in 1991.',{ac:11,rc:{s:'#8a2a2a',d:'#5a1a1a',b:'#ffd23f'}}),
    e('gouger','The Spy','berlin','thief','Your secrets? Already mine. Your shards? Also mine.','A Cold War agent working both sides of the Wall.','The spy\'s cover is blown. The secret police archives open after 1989.',{ac:12,rc:{t:'#3a3a3a',b:'#5a5a5a',c:'#4a4a3a'}}),
    e('counter','The Quota Machine','factory','toll','Meet the quota! Quality doesn\'t matter. The quota matters!','A command economy that measured success by numbers on a plan.','The machine breaks down. Shortages and stagnation undermine the Eastern bloc.',{ac:12}),
-   e('hound','Ultranationalist Hound','market','surge','Close the borders! Blame the newcomers!','Extreme nationalism, barking at migrants and minorities.','The hound is chased off, though the debate over migration and identity continues.',{ac:12,rc:{r:'#3a3a3a',m:'#8a8a8a'}}),
+   e('peacekeeper','The Peacekeeper','ruins','surge','I served in Bosnia in the 1990s. Before you go on, tell me what you know.','A blue-helmeted peacekeeper from the Balkan wars, when the world failed to protect civilians. She asks that you know what happened.','The peacekeeper salutes. "Never again has to mean something."',{memorial:1}),
    e('paradox','The Unmaker: Final Form','rift','corner','If I can\'t break history, I\'ll freeze it. Forever. Divided. Mine.','The Unmaker gathers every shard it has stolen for one last stand.','The Unmaker unravels completely. Every shard snaps back into place, and the timeline is whole.',{boss:1,ac:14,rc:{c:'#ffffff',y:'#ffd23f',g:'#ff4fd8'}})]}
 ];
 CHAPTERS.forEach(ch=>{const U=()=>UNITS[ch.unitN];
-  ch.rounds=seed=>{const reg=[],boss=[];for(let j=0;j<6;j++)U().build(Arcade.mulberry(seed+j*977)).filter(r=>!U().isQuiet(r)).forEach(r=>(r.boss?boss:reg).push(r));
-    const seen=new Set(),uniq=a=>a.filter(r=>{const k=r.boss?r.id:r.cards.map(c=>c.id).join();if(seen.has(k))return false;seen.add(k);return true});return{reg:uniq(reg),boss:uniq(boss)}};
+  ch.rounds=seed=>{const reg=[],boss=[],off=[];for(let j=0;j<6;j++)U().build(Arcade.mulberry(seed+j*977)).forEach(r=>(U().isMemorial(r)?off:r.boss?boss:reg).push(r));
+    const seen=new Set(),uniq=a=>a.filter(r=>{const k=r.boss?r.id:r.cards.map(c=>c.id).join();if(seen.has(k))return false;seen.add(k);return true});return{reg:uniq(reg),boss:uniq(boss),off:uniq(off)}};
   ch.steps=(r,rand)=>U().steps(r,rand);ch.visual=(r,st,steps)=>U().visual(r,st,steps);ch.ticket=r=>U().ticket(r)});
 window.CHAPTERS=CHAPTERS;window.CHAPTER_PLAN=CHAPTER_PLAN;
 })();

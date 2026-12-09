@@ -97,14 +97,18 @@ function intro(){
 
 /* ---------- question supply ---------- */
 let POOL=null,POOLKEY='';
-function pool(){const k=CH.n+'|'+H.seed;if(POOLKEY!==k){const s=H.seed+CH.n*7919,r=CH.rounds(s);POOL={reg:shuffle(r.reg,mulberry(s+1)),boss:shuffle(r.boss,mulberry(s+2))};POOLKEY=k}return POOL}
-function nextRound(boss){const P=pool();if(boss&&P.boss.length){const r=P.boss[C.bi%P.boss.length];C.bi++;return r}const r=P.reg[C.ri%P.reg.length];C.ri++;return r}
-const stepsFor=r=>CH.steps(r,mulberry(H.seed+C.ri*31+C.bi*17+CH.n));
+function pool(){const k=CH.n+'|'+H.seed;if(POOLKEY!==k){const s=H.seed+CH.n*7919,r=CH.rounds(s);POOL={reg:shuffle(r.reg,mulberry(s+1)),boss:shuffle(r.boss,mulberry(s+2)),off:shuffle(r.off||[],mulberry(s+3))};POOLKEY=k}return POOL}
+function nextRound(boss){const P=pool();
+  /* memorial-deck questions (the Holocaust, the Yugoslav genocide) come only from the non-combat peacekeeper encounter */
+  if(!boss&&F&&F.mode==='memorial'&&P.off.length){const r=P.off[(C.oi||0)%P.off.length];C.oi=(C.oi||0)+1;return r}
+  if(boss&&P.boss.length){const r=P.boss[C.bi%P.boss.length];C.bi++;return r}const r=P.reg[C.ri%P.reg.length];C.ri++;return r}
+const stepsFor=r=>CH.steps(r,mulberry(H.seed+C.ri*31+C.bi*17+(C.oi||0)*13+CH.n));
 
 /* ---------- battle ---------- */
 function fight(){
   C.phase='fight';save();
   const en=CH.enemies[C.enc],risky=C.mod&&C.mod.risky;
+  if(en.memorial)return memorial(en);
   F={mode:'fight',en,hp:en.hp,crisis:0,lock:false,taken:0,acMod:(en.ab==='armor'?2:0)+(risky?1:0),dmgMod:0,p2:false,qn:0,stolen:0,risky,rabid:false,lockNext:false};
   C.mod=null;save();
   const ab=AB[en.ab];
@@ -154,6 +158,8 @@ function answer(i){
   if(F.st.i===F.steps.length-1)F.st.done=true;paint(true);
   const tag=F.mode==='fight'?(ok?'CORRECT: ATTACK WITH ADVANTAGE':'NOT QUITE: ATTACK WITH DISADVANTAGE'):(ok?'CORRECT':'NOT QUITE');
   $('fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${tag}</b>${esc(q.x)}</div><div id="rl"></div>`;
+  if(F.mode==='memorial'){F.asked++;if(ok)F.right++;const last=F.st.i===F.steps.length-1&&F.left<=0;
+    $('rl').innerHTML=`<p class="rollline">${ok?'Correct.':`The answer is: <b>${esc(q.o[q.a])}</b>.`}</p><div class="row"><button class="btn" id="memNext">${last?'Finish':'Next question'}</button></div>`;return}
   if(F.mode==='job'){if(ok){H.scrap+=ECON.jobPay;if(cnt('jobScrap',ECON.jobPay)>=20)award('worker')}save();refreshHud();const last=F.st.i===F.steps.length-1;
     $('rl').innerHTML=`<p class="rollline">${ok?`<b style="color:var(--ok)">+${ECON.jobPay} shards</b> from the archivist.`:'No pay for that one.'} You have ${H.scrap} shards.</p><div class="row"><button class="btn" id="${last?'jobDone':'jobNext'}">${last?'Back to the Workshop':'Next question'}</button></div>`;return}
   if(F.mode==='school'){let got='';if(ok){const k=pickOne(Object.keys(ITEMS));H.inv[k]=(H.inv[k]||0)+1;got=ITEMS[k].name;award('scholar')}C.phase='fight';C.ev=null;save();refreshHud();
@@ -307,12 +313,31 @@ function job(){
   paint();ask();
 }
 
+/* ---------- memorial encounter: a peacekeeper asks the memorial questions, with no dice, damage, or combat ---------- */
+function memorial(en){
+  F={mode:'memorial',pk:en,lock:false,left:2,right:0,asked:0};memRound();
+}
+function memRound(){
+  const en=F.pk;const R=nextRound(false);F.left--;save();F.R=R;F.steps=stepsFor(R);F.st={i:0,marks:[],picks:[],done:false,anim:false};
+  view(hud()+`<section class="story memo">${banner(en.bg,[heroCard,{sp:en.sp,rc:en.rc}])}<span class="kick">A MOMENT TO REMEMBER · NO FIGHTING</span><h2>${esc(en.name.toUpperCase())}</h2><p>${esc(en.lore)}</p><p><i>"${esc(en.taunt)}"</i></p></section>
+   <div class="play"><div><div class="ticket"><span class="crisis">QUESTIONS FROM THE PEACEKEEPER</span>${CH.ticket(R)}</div><div class="crt"><div id="vis"></div><div class="cap" id="cap"></div></div></div><div class="q" id="qbox"></div></div>`);
+  paint();ask();
+}
+function memNext(){F.lock=false;if(F.st.i<F.steps.length-1){F.st.i++;paint(false);ask()}else if(F.left>0)memRound();else memEnd()}
+function memEnd(){
+  const en=F.pk,firstTime=C.enc>=(C.best||0),gain=firstTime?4+F.right:0;
+  H.settlers+=gain;C.enc++;C.best=Math.max(C.best||0,C.enc);C.phase='fight';save();
+  view(hud()+`<section class="story">${banner(en.bg,[heroCard,{sp:en.sp,rc:en.rc}])}<span class="kick">A MOMENT TO REMEMBER</span><h2>${esc(en.name.toUpperCase())}</h2>
+   <p>${esc(en.fall)}</p><p class="rollline">You answered ${F.right} of ${F.asked} correctly. ${gain?`The timeline steadies: <b style="color:var(--ok)">+${gain} stability</b>.`:'You have already been here once.'}</p>
+   <div class="row"><button class="btn" id="afterWin">Continue →</button></div></section>`);
+}
+
 /* ---------- chapter end ---------- */
 function chapterEnd(){
   C.phase='end';C.done=true;save();
   const tier=H.settlers<40?'still flickering':H.settlers<80?'holding steady':H.settlers<150?'growing strong':'nearly unbreakable';
   const nextCh=window.CHAPTERS.find(c=>!(H.ch[c.n]&&H.ch[c.n].done));
-  view(hud()+`<section class="story">${banner(CH.banner,CH.enemies.filter(e=>e.boss))}<span class="kick">CHAPTER ${CH.n} COMPLETE · ALL 10 ENEMIES DEFEATED</span><h2>${esc(CH.title.toUpperCase())}: CLEARED</h2>
+  view(hud()+`<section class="story">${banner(CH.banner,CH.enemies.filter(e=>e.boss))}<span class="kick">CHAPTER ${CH.n} COMPLETE</span><h2>${esc(CH.title.toUpperCase())}: CLEARED</h2>
    <p>${esc(CH.outro)} Timeline stability is now <b>${H.settlers}</b>, and the timeline is ${tier}.</p>
    <div class="stats"><div><small>STABILITY</small><span>${H.settlers}</span></div><div><small>SHARDS</small><span>${H.scrap}</span></div><div><small>HEALTH</small><span>${H.hp}/10</span></div><div><small>BADGES</small><span>${Object.keys(H.ach).length}/${BADGES.length}</span></div></div>
    <p>${esc(CH.next)}</p>
@@ -331,7 +356,7 @@ function onClick(e){const t=e.target.closest('button');if(!t)return;const id=t.i
   if(t.dataset.lay)return setLayout(t.dataset.lay);
   const A={mkHero(){const nm=($('nm').value||'').trim();if(!nm){$('err').textContent='Give your traveler a name first.';return}store.set('arcade-name',nm);H=newHero(nm);save();afterHero&&afterHero()},
    go:fight,nextQ,victory,afterWin,toTown:town,jobDone:town,job,
-   jobNext(){F.lock=false;F.st.i++;paint(false);ask()},buy1:()=>buyHeal(1),buyAll:()=>buyHeal(10-H.hp),
+   jobNext(){F.lock=false;F.st.i++;paint(false);ask()},memNext,buy1:()=>buyHeal(1),buyAll:()=>buyHeal(10-H.hp),
    leaveTown(){if(C.knocked){C.knocked=false;award('back')}fight()},
    reroll(){reroll(t.dataset.ok==='1')},takeIt(){resolve(t.dataset.d.split(',').map(Number),+t.dataset.k,false)},
    evBuy(){const ev=C.ev;if(H.scrap<ev.price)return;H.scrap-=ev.price;H.inv[ev.item]=(H.inv[ev.item]||0)+1;evDone(`You buy the ${ITEMS[ev.item].name}.`)},
