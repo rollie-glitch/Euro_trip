@@ -39,7 +39,7 @@ function parseCode(raw){
 const roleOf=(me,them)=>me<them?'A':'B';
 /* ---------- questions (identical for both players) ---------- */
 function questions(u,seed){
-  const U=window.UNITS[u],rounds=U.build(mulberry(seed)),out=[];
+  const U=window.UNITS[u],rounds=U.build(mulberry(seed)).filter(r=>!(U.isQuiet&&U.isQuiet(r))),out=[];
   rounds.forEach((r,ri)=>{if(out.length>=TURNS)return;const steps=U.steps(r,mulberry(seed+ri*31+7));steps.forEach((q,si)=>{if(out.length<TURNS)out.push({r,steps,si,ri})})});
   return out;
 }

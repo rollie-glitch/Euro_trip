@@ -15,7 +15,7 @@
 <main class="wrap" id="root"></main>
 <script src="engine.js"></script>
 <script src="civ.js"></script>
-<script src="g1.js"></script><script src="g2.js"></script><script src="g3.js"></script><script src="g4.js"></script><script src="g5.js"></script>
+<script src="g1.js"></script><script src="g2.js"></script><script src="g3.js"></script><script src="g4.js"></script><script src="g5.js"></script><script src="g6.js"></script><script src="g7.js"></script><script src="g8.js"></script><script src="g9.js"></script>
 <script src="art.js"></script>
 <script src="chapters.js"></script>
 <script src="battle.js"></script>
@@ -35,7 +35,7 @@ function title(){
    <p>A creature called the Unmaker is smashing European history into pieces. With a stolen Chronoscope, you jump from Renaissance Florence to the Cold War, facing the people, ideas, and paradoxes of each era. Each chapter is one unit of AP European History, and every enemy is beaten with the real history.</p>
    ${H?`<p class="meta">Traveler: <b>${esc(H.name)}</b> · stability ${H.settlers} · ${CH.filter(c=>status(H,c)==='done').length}/${PLAN.length} chapters cleared</p>`:''}
    <div class="row">${H?`<button class="btn" id="qCont">Continue: Chapter ${nextCh(H).n}</button><button class="btn ghost" id="qMap">Chapter map</button><button class="btn ghost" id="qNew">New traveler</button>`:'<button class="btn" id="qStart">Start the quest</button><button class="btn ghost" id="qMap">Chapter map</button>'}</div>
-   <p class="warn">Chapter 1 is open now. The other chapters arrive as your class reaches each unit. Your traveler is shared with Battle Mode on every arcade machine, and progress saves on this device and browser only.</p></section></div>`;
+   <p class="warn">All nine chapters are open. Your traveler is shared with Battle Mode on every arcade machine, and progress saves on this device and browser only.</p></section></div>`;
 }
 function map(){
   window.BATTLE_ACTIVE=false;const H=Battle.load(),nx=nextCh(H);

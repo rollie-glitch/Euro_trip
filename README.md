@@ -9,14 +9,14 @@ It's built on the same engine as the Civics Arcade and the Macro Arcade.
 | # | Machine | Unit | Status |
 |---|---------|------|--------|
 | 1 | Rebirth & Discovery | Renaissance and Exploration (c. 1450–1648) | Open |
-| 2 | Schism Station | Age of Reformation | Coming soon |
-| 3 | The Sun King's Court | Absolutism and Constitutionalism | Coming soon |
-| 4 | Enlightened Minds | Scientific, Philosophical, and Political Developments | Coming soon |
-| 5 | Revolution Road | Conflict, Crisis, and Reaction in the Late 18th Century | Coming soon |
-| 6 | Steam & Smoke | Industrialization and Its Effects | Coming soon |
-| 7 | Isms & Empires | 19th-Century Perspectives and Political Developments | Coming soon |
-| 8 | Trench Lines | 20th-Century Global Conflicts | Coming soon |
-| 9 | Iron Curtain | Cold War and Contemporary Europe | Coming soon |
+| 2 | Schism Station | Age of Reformation | Open |
+| 3 | The Sun King's Court | Absolutism and Constitutionalism | Open |
+| 4 | Enlightened Minds | Scientific, Philosophical, and Political Developments | Open |
+| 5 | Revolution Road | Conflict, Crisis, and Reaction in the Late 18th Century | Open |
+| 6 | Steam & Smoke | Industrialization and Its Effects | Open |
+| 7 | Isms & Empires | 19th-Century Perspectives and Political Developments | Open |
+| 8 | Trench Lines | 20th-Century Global Conflicts | Open |
+| 9 | Iron Curtain | Cold War and Contemporary Europe | Open |
 
 ## Modes
 
@@ -27,12 +27,9 @@ It's built on the same engine as the Civics Arcade and the Macro Arcade.
 
 Scores and saves stay on each player's device. Nothing is sent anywhere.
 
-## Opening a new unit
+## Sensitive topics
 
-1. Write `gN.js` (copy `g1.js` for the format) and `unitN.html` (copy `unit1.html` and change the unit number and title).
-2. Add `<script src="gN.js"></script>` to `quest.html` and `duel.html`.
-3. In `index.html`, add the unit number to `const OPEN=[1]`.
-4. In `chapters.js`, add the chapter's story and 10 enemies to `CHAPTERS`. `CHAPTER_PLAN` already lists all nine.
+Decks and case files marked `quiet:true` (the Holocaust in Unit 8, and atrocities in the former Yugoslavia in Unit 9) appear in Practice and Class Challenge only. They are never used as attacks in Battle Mode or the Duel Arena. To treat another deck the same way, add `quiet:true` to it.
 
 ## Editing questions
 

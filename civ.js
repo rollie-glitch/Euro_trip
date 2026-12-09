@@ -43,7 +43,9 @@ const AP=/^AP required/i;
 
 function unit(def){
   const decks=def.decks.map((d,di)=>({...d,di,cards:d.cards.map((c,ci)=>d.mc?{...c,deck:di,id:`${di}-${ci}`}:{t:c[0],a:c[1],x:c[2],deck:di,id:`${di}-${ci}`})}));
-  const bosses=def.bosses.map((b,bi)=>({m:b.m,h:b.h,s:b.s,boss:1,id:'b'+bi}));
+  const bosses=def.bosses.map((b,bi)=>({m:b.m,h:b.h,s:b.s,boss:1,id:'b'+bi,quiet:!!b.quiet}));
+  /* quiet decks and case files (e.g. the Holocaust) appear in Practice and Class Challenge, never as Battle Mode or Duel attacks */
+  const isQuiet=r=>r.boss?!!r.quiet:r.cards.some(c=>decks[c.deck].quiet);
   const D=r=>decks[r.cards[0].deck];
 
   function build(rand){
@@ -106,7 +108,7 @@ function unit(def){
      'Each round is a stack of 3 cards. Sort each card into the right bin, or answer its question.',
      'Press 1–9 on your keyboard to answer fast. Read every explanation: they are the review.',
      'Rounds 5 and 10 are case files: one longer scenario with three linked questions and extra time.'],
-    limit:r=>r.boss?75:50,name:r=>r.boss?r.m:(r.mix?'Mixed stack':D(r).name),build,steps,ticket,visual,decks,bosses,hint:def.hint};
+    isQuiet,limit:r=>r.boss?75:50,name:r=>r.boss?r.m:(r.mix?'Mixed stack':D(r).name),build,steps,ticket,visual,decks,bosses,hint:def.hint};
 }
 window.CIV={unit};
 })();
