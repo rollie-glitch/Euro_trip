@@ -3,6 +3,12 @@
 (function(){
 const K='#140c24';
 const SPRITES={
+ guillotine:{pal:{k:K,w:'#8a5a3c',d:'#5a3a24',b:'#c9ccd6',l:'#ffffff',e:'#ff4d6d'},rows:[
+  '.kkkkkkk','.kwwwwww','.kwk....','.kwk.kkk','.kwk.kbb','.kwk.kbl','.kwk.kbb','.kwk.kkk','.kwk....','.kwk.k.k','.kwk.kee','.kwkkkkk','.kwwwwww','kkddkkkk','kdddddddd'.slice(0,8),'kkkkkkkk']},
+ tank:{pal:{k:K,g:'#5a6b3a',d:'#3a4a24',l:'#8a9b5a',t:'#2a2a2a',w:'#8f9bb3',e:'#ff4d6d'},rows:[
+  '........','........','.......k','.......k','.....kkk','....kggg','....kgeg','..kkkggg','.kgggggg','kglggggg','kddddddd','ktktktkt','kwtwtwtw','ktktktkt','.kkkkkkk','........']},
+ keg:{pal:{k:K,w:'#a8743a',d:'#6b4a2a',b:'#8f9bb3',f:'#ffd23f',r:'#ff4d6d',e:'#1a1033'},rows:[
+  '.......f','......rf','.......k','.......k','...kkkkk','..kwwwww','.kbbbbbb','.kwwwwww','kwwekwww','kwwekwww','kwwwwwww','.kbbbbbb','.kwwwwww','..kwwwww','...kkkkk','........']},
  traveler:{pal:{k:K,h:'#6b3a2a',g:'#ffd23f',l:'#35e0ff',s:'#e0a982',e:'#1a1033',r:'#ff4fd8',c:'#3a4f8a',w:'#ffd23f',b:'#6b4a2a',p:'#2a2440',t:'#1a1020'},rows:[
   '....kkkk','...khhhh','..khhhhh','..kgglgg','..kggggg','..ksesss','..ksssss','...kssss','..krrrrr','.kccrrrc','kcccccrc','kscbbbbw','ks.kpppp','.kc.kppk','..k.kppk','....kttk']},
  monk:{pal:{k:K,b:'#6b4a2a',d:'#4a3020',s:'#e0a982',e:'#1a1033',y:'#d9b25a'},rows:[
@@ -65,6 +71,26 @@ function sprite(id,recolor){
 function sky(cols){const h=60/cols.length;return cols.map((c,i)=>`<rect x="0" y="${(i*h).toFixed(2)}" width="160" height="${(h+.3).toFixed(2)}" fill="${c}"/>`).join('')}
 const stars=(n,seed)=>{let s=seed,o='';for(let i=0;i<n;i++){s=(s*9301+49297)%233280;const x=(s/233280)*160;s=(s*9301+49297)%233280;const y=(s/233280)*28;o+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width=".8" height=".8" fill="#fff" opacity="${.4+((i*37)%6)/10}"/>`}return o};
 const BG={
+ cathedral:()=>sky(['#120c24','#1c1236','#261848','#30205a'])+`<g fill="#3a2a5a"><path d="M40 60 V18 L80 2 L120 18 V60Z"/></g><g fill="#0c0818">${[0,1,2,3,4].map(i=>`<rect x="${46+i*15}" y="22" width="6" height="34"/>`).join('')}</g>
+  <circle cx="80" cy="16" r="7" fill="#c4203f"/><g fill="#ffd23f" opacity=".8"><circle cx="80" cy="16" r="3"/></g><g fill="#35e0ff" opacity=".35">${[0,1,2,3].map(i=>`<rect x="${53+i*15}" y="26" width="7" height="18"/>`).join('')}</g>
+  <g fill="#ffd27a"><rect x="20" y="44" width="2" height="8"/><rect x="138" y="44" width="2" height="8"/></g><g fill="#ff9f1c"><rect x="20" y="42" width="2" height="2"/><rect x="138" y="42" width="2" height="2"/></g><rect x="0" y="54" width="160" height="6" fill="#0a0614"/>`,
+ versailles:()=>sky(['#5a8ad0','#7aa6e0','#a8c8ee','#d8e8f8'])+`<g fill="#e8dcc0"><rect x="16" y="22" width="128" height="22"/><rect x="62" y="14" width="36" height="10"/></g><path d="M62 14 L80 6 L98 14Z" fill="#5a6a8a"/>
+  <g fill="#5a6a8a"><rect x="16" y="20" width="128" height="3"/></g><g fill="#3a4a7a">${Array.from({length:14},(_,i)=>`<rect x="${20+i*9}" y="27" width="4" height="8"/>`).join('')}</g><g fill="#ffd23f"><rect x="76" y="9" width="8" height="3"/></g>
+  <rect x="0" y="44" width="160" height="16" fill="#4a8a3a"/><g fill="#2e6a2a">${Array.from({length:10},(_,i)=>`<path d="M${8+i*16} 52 L${12+i*16} 42 L${16+i*16} 52Z"/>`).join('')}</g><rect x="60" y="46" width="40" height="8" fill="#e8dcc0"/><rect x="68" y="48" width="24" height="4" fill="#7ad8ff"/>`,
+ observatory:()=>sky(['#04081c','#081030','#0c1844','#122058'])+stars(40,21)+`<circle cx="36" cy="16" r="6" fill="#e7f0ff"/><g fill="#ffd23f">${[0,1,2,3,4].map(i=>`<circle cx="${100+i*10}" cy="${14+(i%2)*6}" r="${1+(i%3)*.6}"/>`).join('')}</g><path d="M96 14 Q120 4 144 18" stroke="#ffd23f" stroke-width=".4" fill="none" stroke-dasharray="1 1"/>
+  <g fill="#1a1a2e"><rect x="60" y="34" width="40" height="20"/><path d="M58 34 Q80 14 102 34Z"/></g><rect x="78" y="18" width="4" height="8" fill="#0a0a1a"/><g fill="#8f9bb3"><path d="M82 22 L98 10 L100 13 L84 25Z"/></g><g fill="#ffd27a" opacity=".7"><rect x="66" y="40" width="4" height="4"/><rect x="90" y="40" width="4" height="4"/></g><rect x="0" y="54" width="160" height="6" fill="#060a18"/>`,
+ paris:()=>sky(['#3a1420','#5a1a24','#8a2a24','#c4502a'])+`<g fill="#1e0e14"><rect x="0" y="22" width="34" height="38"/><rect x="38" y="28" width="30" height="32"/><rect x="92" y="24" width="30" height="36"/><rect x="126" y="20" width="34" height="40"/></g>
+  <g fill="#ffd27a" opacity=".6">${[[6,28],[20,28],[44,34],[56,34],[98,30],[110,30],[132,26],[146,26]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="5"/>`).join('')}</g>
+  <g fill="#2a1a14"><path d="M50 56 L64 44 L74 50 L86 42 L96 50 L110 56Z"/></g><g fill="#5a3a24"><rect x="60" y="46" width="12" height="3" transform="rotate(-20 66 47)"/><rect x="86" y="46" width="14" height="3" transform="rotate(15 93 47)"/></g>
+  <rect x="78" y="22" width="1.5" height="22" fill="#1a1010"/><rect x="79.5" y="22" width="5" height="4" fill="#2a4aa0"/><rect x="84.5" y="22" width="5" height="4" fill="#f2f2f2"/><rect x="89.5" y="22" width="5" height="4" fill="#c4203f"/><rect x="0" y="56" width="160" height="4" fill="#140a0c"/>`,
+ factory:()=>sky(['#3a3a40','#4a4a4e','#5e5a56','#7a6e60'])+`<g fill="#8a8a8a" opacity=".5"><circle cx="28" cy="10" r="7"/><circle cx="38" cy="6" r="5"/><circle cx="98" cy="8" r="8"/><circle cx="110" cy="4" r="5"/></g>
+  <g fill="#2a1a18"><rect x="22" y="14" width="8" height="30"/><rect x="94" y="16" width="8" height="28"/><path d="M0 60 V40 L20 32 V40 L40 32 V40 L60 32 V40 L80 32 V40 L100 32 V40 L120 32 V40 L140 32 V40 L160 32 V60Z"/></g>
+  <g fill="#ffb35c" opacity=".8">${Array.from({length:8},(_,i)=>`<rect x="${6+i*20}" y="44" width="5" height="4"/>`).join('')}</g><rect x="0" y="54" width="160" height="6" fill="#140c0a"/><g fill="#5a5a5a"><rect x="0" y="55" width="160" height="1"/></g>`,
+ trench:()=>sky(['#3a3a2e','#4e4a36','#6a6040','#8a7a4e'])+`<g stroke="#2a2418" stroke-width=".8" fill="none">${Array.from({length:8},(_,i)=>`<path d="M${i*20} 34 l4 -4 l4 4 l4 -4 l4 4"/>`).join('')}</g><g fill="#2a2418">${Array.from({length:9},(_,i)=>`<rect x="${i*20+1}" y="28" width="1" height="8"/>`).join('')}</g>
+  <path d="M0 38 Q40 34 80 38 T160 37 V60 H0Z" fill="#4a3e2a"/><path d="M0 46 H160 V60 H0Z" fill="#2e2618"/><g fill="#5a4a30">${Array.from({length:16},(_,i)=>`<rect x="${i*10}" y="46" width="8" height="2"/>`).join('')}</g><g fill="#7a7a5a" opacity=".5"><circle cx="120" cy="20" r="6"/><circle cx="128" cy="18" r="4"/></g>`,
+ berlin:()=>sky(['#1a1e2e','#24283a','#2e3448','#3a4058'])+`<g fill="#141824"><rect x="6" y="18" width="20" height="30"/><rect x="30" y="24" width="16" height="24"/><rect x="118" y="20" width="18" height="28"/><rect x="140" y="26" width="16" height="22"/><rect x="74" y="4" width="3" height="30"/><circle cx="75.5" cy="14" r="4"/></g>
+  <rect x="0" y="40" width="160" height="14" fill="#9a9a9a"/><g fill="#7a7a7a">${Array.from({length:16},(_,i)=>`<rect x="${i*10}" y="40" width="1" height="14"/>`).join('')}</g><rect x="0" y="38" width="160" height="3" fill="#b8b8b8"/>
+  <g fill="#ff4fd8" opacity=".8"><rect x="20" y="44" width="10" height="2"/></g><g fill="#35e0ff" opacity=".8"><rect x="50" y="46" width="8" height="3"/></g><g fill="#ffd23f" opacity=".8"><rect x="104" y="44" width="12" height="2"/></g><rect x="0" y="54" width="160" height="6" fill="#0e1018"/>`,
  florence:()=>sky(['#2a1840','#4a2450','#8a3b5e','#d0704a','#f2a65a'])+`<g fill="#3a1e2a"><rect x="0" y="38" width="160" height="22"/>
   <path d="M66 38 V30 Q80 12 94 30 V38Z"/><rect x="78" y="10" width="4" height="8"/><rect x="72" y="28" width="16" height="10"/><rect x="104" y="14" width="8" height="26"/><path d="M103 14 L108 9 L113 14Z"/>
   <rect x="8" y="30" width="14" height="10"/><rect x="26" y="26" width="10" height="14"/><rect x="40" y="32" width="18" height="8"/><rect x="120" y="28" width="14" height="12"/><rect x="138" y="32" width="18" height="8"/><rect x="30" y="18" width="4" height="10"/></g>
