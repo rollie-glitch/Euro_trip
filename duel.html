@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duel Arena | Euro Trip</title>
+<meta name="claude:search" content="The Duel Arena of Euro Trip, an AP European History review arcade: students challenge a classmate live. Both answer the same 10 questions from a unit at the same time, then swap finish codes to watch their answers battle with dice, combos, and critical hits.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="battle.css">
+</head>
+<body>
+<header class="marquee"><div class="wrap"><div><div class="logo">DUEL <span>ARENA</span></div><p>Euro Trip · Challenge a classmate</p></div><a class="home-btn" href="index.html">← All machines</a></div></header>
+<main class="wrap" id="root"></main>
+<script src="engine.js"></script>
+<script src="civ.js"></script>
+<script src="g1.js"></script>
+<script src="art.js"></script>
+<script>window.DUEL={game:'E',title:'Euro Trip',salt:'E-duel-2026',heroKey:'euro-trip-v1'}</script>
+<script src="duel.js"></script>
+<script>Duel.mount(document.getElementById('root'))</script>
+</body>
+</html>

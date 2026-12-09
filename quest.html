@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Broken Timeline | Euro Trip</title>
+<meta name="claude:search" content="The Broken Timeline is the quest mode of Euro Trip, a time-travel pixel-art battle game for AP European History students. A time traveler chases a paradox creature called the Unmaker through nine chapters, one per unit from the Renaissance to the Cold War, beating enemies by answering history questions; each correct answer attacks with advantage on a d20. Progress saves on the device.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="battle.css">
+</head>
+<body>
+<header class="marquee"><div class="wrap"><div><div class="logo">BROKEN <span>TIMELINE</span></div><p>Euro Trip · Quest mode</p></div><a class="home-btn" href="index.html">← All machines</a></div></header>
+<main class="wrap" id="root"></main>
+<script src="engine.js"></script>
+<script src="civ.js"></script>
+<script src="g1.js"></script>
+<script src="art.js"></script>
+<script src="chapters.js"></script>
+<script src="battle.js"></script>
+<script>
+{
+const {esc,store}=Arcade;const {sprite,background}=QuestArt;
+const root=document.getElementById('root');
+const CH=window.CHAPTERS;
+const status=(H,c)=>{const s=H&&H.ch[c.n];return !s?'new':s.done?'done':(s.enc>0||s.phase!=='intro')?'going':'new'};
+const PLAN=window.CHAPTER_PLAN;
+const nextCh=H=>CH.find(c=>status(H,c)!=='done')||CH[0];
+const play=n=>Battle.mount(root,n,{exitLabel:'Back to the quest map',onExit:map});
+function title(){
+  window.BATTLE_ACTIVE=false;const H=Battle.load();
+  root.innerHTML=`<div class="bt"><section class="story"><div class="banner">${background('rift')}<div class="lineup">${['scroll','knight','traveler','conquistador','paradox'].map(i=>`<div>${sprite(i)}</div>`).join('')}</div></div>
+   <span class="kick">A TIME-TRAVEL HISTORY QUEST · 9 CHAPTERS · 1450 TO TODAY</span><h2>THE BROKEN TIMELINE</h2>
+   <p>A creature called the Unmaker is smashing European history into pieces. With a stolen Chronoscope, you jump from Renaissance Florence to the Cold War, facing the people, ideas, and paradoxes of each era. Each chapter is one unit of AP European History, and every enemy is beaten with the real history.</p>
+   ${H?`<p class="meta">Traveler: <b>${esc(H.name)}</b> · stability ${H.settlers} · ${CH.filter(c=>status(H,c)==='done').length}/${PLAN.length} chapters cleared</p>`:''}
+   <div class="row">${H?`<button class="btn" id="qCont">Continue: Chapter ${nextCh(H).n}</button><button class="btn ghost" id="qMap">Chapter map</button><button class="btn ghost" id="qNew">New traveler</button>`:'<button class="btn" id="qStart">Start the quest</button><button class="btn ghost" id="qMap">Chapter map</button>'}</div>
+   <p class="warn">Chapter 1 is open now. The other chapters arrive as your class reaches each unit. Your traveler is shared with Battle Mode on every arcade machine, and progress saves on this device and browser only.</p></section></div>`;
+}
+function map(){
+  window.BATTLE_ACTIVE=false;const H=Battle.load(),nx=nextCh(H);
+  root.innerHTML=`<div class="bt"><section class="story"><span class="kick">THE BROKEN TIMELINE</span><h2>CHAPTER MAP</h2><p>Play the chapters in order for the full story, or jump to the unit your class is on.</p>
+   <div class="chmap">${PLAN.map(p=>{const c=CH.find(x=>x.n===p.n);
+     if(!c)return`<div class="ch locked"><div class="face">${sprite('paradox')}</div><div class="t"><b>CHAPTER ${p.n}: ${esc(p.title.toUpperCase())}</b><small>${esc(p.unit)} · ${esc(p.era)} · Coming soon</small></div><button class="btn ghost" disabled>Locked</button></div>`;
+     const st=status(H,c),s=H&&H.ch[c.n],boss=c.enemies[9];return`<div class="ch ${st==='done'?'done':c===nx?'now':''}"><div class="face">${sprite(boss.sp,boss.rc)}</div>
+     <div class="t"><b>CHAPTER ${c.n}: ${esc(c.title.toUpperCase())}</b><small>${esc(c.unit)} · ${st==='done'?'Cleared ✓':st==='going'?`In progress: enemy ${Math.min(s.enc+1,10)}/10`:'Not started'}</small></div>
+     <button class="btn ${c===nx?'':'ghost'}" data-ch="${c.n}">${st==='done'?'Replay':st==='going'?'Continue':'Play'}</button></div>`}).join('')}</div>
+   <div class="row"><button class="btn ghost" id="qTitle">Back</button></div></section></div>`;
+}
+function confirmNew(){root.innerHTML=`<div class="bt"><section class="story"><h2>START OVER?</h2><p>This erases <b>${esc(Battle.load().name)}</b>, including every chapter, item, and badge, on this device and on every arcade machine. It can't be undone.</p>
+  <div class="row"><button class="btn" id="qErase">Erase my traveler</button><button class="btn ghost" id="qTitle">Keep my traveler</button></div></section></div>`}
+root.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.ch)return play(+t.dataset.ch);
+  const A={qStart:()=>play(1),qCont:()=>play(nextCh(Battle.load()).n),qMap:map,qTitle:title,qNew:confirmNew,qErase(){store.set('euro-trip-v1','');title()}};
+  if(A[t.id])A[t.id]()});
+title();
+}
+</script>
+</body>
+</html>

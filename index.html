@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euro Trip | AP European History Arcade</title>
+<meta name="claude:search" content="Euro Trip is a browser review arcade for AP European History, styled as a neon arcade floor with nine cabinets, one per unit from the Renaissance to the Cold War. Each machine has sorting decks and case files aligned to the AP European History Course and Exam Description, solo practice, timed class challenges with check codes, a live Duel Arena, and a time-travel pixel-art battle quest called The Broken Timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="arcade.css">
+<style>
+.hero{text-align:center;padding:clamp(30px,6vw,64px) 16px clamp(10px,3vw,24px)}
+.hero .logo{font-size:clamp(26px,6vw,58px)}
+.hero p{color:var(--soft);margin:16px auto 0;max-width:52ch}
+.coin{font-family:var(--px);font-size:12px;color:var(--gold);margin-top:18px;display:block}
+.floor{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:20px}
+.cab{--c:var(--gold);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;border-radius:22px 22px 10px 10px;background:linear-gradient(#1f1850,#120d33);border:3px solid var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 0 6px #0b0820;padding:12px;transition:transform .15s}
+.cab:hover{transform:translateY(-4px)}
+.cab .mq{font-family:var(--px);font-size:10px;text-align:center;padding:9px 6px;border-radius:12px 12px 4px 4px;background:var(--c);color:#120b2b;letter-spacing:.06em}
+.cab .scr{margin:10px 4px;border-radius:14px;background:radial-gradient(ellipse,#16104a,#05031a 80%);border:6px solid #2a2160;padding:16px 14px;min-height:150px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 24px #000}
+.cab h2{font-family:var(--px);font-size:16px;line-height:1.5;color:var(--c);text-shadow:0 0 10px color-mix(in srgb,var(--c) 80%,transparent)}
+.cab p{margin:0;color:var(--soft);font-size:15px}
+.cab .pnl{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 4px}
+.joy{width:34px;height:34px;position:relative}.joy::before{content:"";position:absolute;left:14px;top:4px;width:6px;height:22px;background:#9992c9;border-radius:3px}.joy::after{content:"";position:absolute;left:8px;top:0;width:18px;height:18px;border-radius:50%;background:var(--bad)}
+.btns{display:flex;gap:8px}.btns i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 3px 0 color-mix(in srgb,var(--c) 50%,#000)}.btns i:nth-child(2){background:var(--cyan)}
+.go{font-family:var(--px);font-size:10px;color:var(--gold)}
+.cab.quest{margin-top:8px}.cab.quest .scr{min-height:0}
+.cab.off{filter:saturate(.35);opacity:.75;pointer-events:none}
+.cab.off .go{color:var(--soft)}
+.cab .apl{font-size:12px;color:var(--soft);opacity:.85;margin:0}
+.cab .fol{font-family:var(--px);font-size:8px;line-height:1.6;color:#120b2b;opacity:.75;display:block;margin-top:4px}
+.aptab{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.aptab td,.aptab th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.aptab th{color:var(--gold);font-weight:700}
+.teach{margin-top:34px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:20px}
+.teach h2{font-family:var(--px);font-size:14px;line-height:1.5;color:var(--gold)}
+.teach summary{cursor:pointer;font-family:var(--px);font-size:12px;color:var(--soft);min-height:44px;display:flex;align-items:center}
+.foot{color:var(--soft);font-size:14px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="logo">EURO <span>TRIP</span></div>
+  <p>Nine machines, one for each unit of AP European History, from Renaissance Florence to the fall of the Berlin Wall. Pick a cabinet, practice solo, take on your class in a challenge, or grab the Chronoscope and fix a broken timeline.</p>
+  <span class="coin blink">INSERT COIN TO TIME TRAVEL</span>
+</section>
+<main class="wrap">
+  <a class="cab quest" href="quest.html" style="--c:#a3ff3c">
+    <div class="mq">QUEST MODE · ALL NINE UNITS</div>
+    <div class="scr"><h2>THE BROKEN TIMELINE</h2><p>A time-travel battle quest: nine chapters, one per unit. A paradox creature called the Unmaker is smashing European history, and you have the only Chronoscope. Every right answer attacks with advantage. Build combos, find items, unlock badges. Each machine below also has its chapter as Battle Mode, with the same traveler.</p></div>
+    <div class="pnl"><span class="joy"></span><span class="go blink">PRESS START</span><span class="btns"><i></i><i></i></span></div></a>
+  <a class="cab quest" href="duel.html" style="--c:#ff4fd8">
+    <div class="mq">DUEL ARENA · PLAY A CLASSMATE LIVE</div>
+    <div class="scr"><h2>DUEL ARENA</h2><p>Duel a classmate live: create a room, share the code, and you both answer the same 10 questions at the same time. Swap finish codes to watch your answers battle it out. Same dice, same rules: only your answers decide it.</p></div>
+    <div class="pnl"><span class="joy"></span><span class="go blink">PRESS START</span><span class="btns"><i></i><i></i></span></div></a>
+  <div class="floor" id="floor"></div>
+  <details class="teach">
+    <summary>TEACHER TOOLS</summary>
+    <h2 style="margin-top:8px">CHECK A CHALLENGE SCORE</h2>
+    <p class="meta">Enter the unit, name, set code, and score exactly as the student reported them. If the check code matches theirs, the score is genuine.</p>
+    <div class="grid2">
+      <div><label for="tUnit">Unit</label><select id="tUnit"></select></div>
+      <div><label for="tName">Student name</label><input id="tName" autocomplete="off"></div>
+      <div><label for="tSet">Set code</label><input id="tSet" autocomplete="off" placeholder="e.g. DEC7"></div>
+      <div><label for="tScore">Score</label><input id="tScore" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <p style="margin:16px 0 0">Expected check code: <span class="code" id="tCode">—</span></p>
+    <h2 style="margin-top:28px">CED TOPICS BY MACHINE</h2>
+    <p class="meta">Units follow the AP European History Course and Exam Description (effective fall 2026). Machines unlock as each unit is built.</p>
+    <table class="aptab"><tr><th>Machine</th><th>Status</th><th>CED topics covered</th></tr>
+     <tr><td>1 · Rebirth &amp; Discovery</td><td>Open</td><td>1.1–1.11: context of the Renaissance, Italian and Northern Renaissance, printing, new monarchies, exploration technology and motives, rivals on the world stage, Columbian Exchange, the slave trade, the Commercial Revolution</td></tr>
+     <tr><td>2–9</td><td>Coming soon</td><td>Built one unit at a time</td></tr></table>
+  </details>
+  <p class="foot">Scores stay on each player's device; nothing is sent anywhere.</p>
+</main>
+<script src="engine.js"></script>
+<script>
+{
+const MACHINES=[{"n": 1, "t": "Rebirth & Discovery", "c": "#ffd23f", "ap": "AP Unit 1 · c. 1450–1648", "f": "Renaissance and Exploration", "d": "Italy or the North? Humanists, new monarchs, caravels, and the Columbian Exchange. Crack Valla's forgery and Machiavelli's advice."}, {"n": 2, "t": "Schism Station", "c": "#35e0ff", "ap": "AP Unit 2 · c. 1450–1648", "f": "Age of Reformation", "d": "Luther, Calvin, and the Catholic response, and the wars of religion that followed."}, {"n": 3, "t": "The Sun King's Court", "c": "#ff4fd8", "ap": "AP Unit 3 · c. 1648–1815", "f": "Absolutism and Constitutionalism", "d": "Versailles or Parliament? Absolute monarchs, the Glorious Revolution, and the balance of power."}, {"n": 4, "t": "Enlightened Minds", "c": "#ff9f1c", "ap": "AP Unit 4 · c. 1648–1815", "f": "Scientific, Philosophical, and Political", "d": "The Scientific Revolution, the philosophes, and enlightened absolutism."}, {"n": 5, "t": "Revolution Road", "c": "#a98bff", "ap": "AP Unit 5 · c. 1648–1815", "f": "Conflict, Crisis, and Reaction", "d": "The French Revolution, Napoleon, the Congress of Vienna, and Romanticism."}, {"n": 6, "t": "Steam & Smoke", "c": "#2ee59d", "ap": "AP Unit 6 · c. 1815–1914", "f": "Industrialization and Its Effects", "d": "Factories, railways, new social classes, and the reformers who answered them."}, {"n": 7, "t": "Isms & Empires", "c": "#ff4d6d", "ap": "AP Unit 7 · c. 1815–1914", "f": "19th-Century Perspectives", "d": "Liberalism, nationalism, socialism, unification, and the New Imperialism."}, {"n": 8, "t": "Trench Lines", "c": "#4da3ff", "ap": "AP Unit 8 · c. 1914–present", "f": "20th-Century Global Conflicts", "d": "Two world wars, the Russian Revolution, fascism, and the Holocaust."}, {"n": 9, "t": "Iron Curtain", "c": "#ff8fb1", "ap": "AP Unit 9 · c. 1914–present", "f": "Cold War and Contemporary Europe", "d": "The Cold War, decolonization, the fall of communism, and the European Union."}];const OPEN=[1];
+const {esc,checkCode}=Arcade;
+document.getElementById('floor').innerHTML=MACHINES.map(m=>{const on=OPEN.includes(m.n);return`<a class="cab${on?'':' off'}" ${on?`href="unit${m.n}.html"`:'aria-disabled="true"'} style="--c:${m.c}">
+  <div class="mq">UNIT ${m.n}<span class="fol">${esc(m.f.toUpperCase())}</span></div><div class="scr"><h2>${esc(m.t.toUpperCase())}</h2><p>${esc(m.d)}</p><p class="apl">${esc(m.ap)}</p></div>
+  <div class="pnl"><span class="joy"></span><span class="go${on?' blink':''}">${on?'PRESS START':'COMING SOON'}</span><span class="btns"><i></i><i></i></span></div></a>`}).join('');
+const sel=document.getElementById('tUnit');sel.innerHTML=MACHINES.filter(m=>OPEN.includes(m.n)).map(m=>`<option value="${m.n}">Unit ${m.n}: ${esc(m.t)}</option>`).join('');
+const $=id=>document.getElementById(id);
+const tc=()=>{const n=$('tName').value,s=$('tSet').value,sc=$('tScore').value.replace(/[$,\s]/g,'');$('tCode').textContent=n.trim()&&s.trim()&&sc?checkCode(+sel.value,n,s,sc):'—'};
+['tUnit','tName','tSet','tScore'].forEach(id=>$(id).addEventListener('input',tc));
+}
+</script>
+</body>
+</html>
